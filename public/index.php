@@ -9,9 +9,9 @@ use Core\Router;
 
 $config = require base_url("config.php");
 
-$db = new Database($config);
-
-$data = $db->query("Select * from products where id = :id", [":id" => $_GET["id"]])->fetch();
+//$db = new Database($config);
+//
+//$data = $db->query("Select * from products where id = 1", [":id" => $_GET["id"]])->fetch();
 
 //dd($data);
 
