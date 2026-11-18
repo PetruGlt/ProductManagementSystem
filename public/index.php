@@ -2,9 +2,18 @@
 const BASE_PATH = __DIR__ . '/../';
 require BASE_PATH . "functions.php";
 require base_url("Core/Router.php");
+require base_url("Core/Database.php");
 
+use Core\Database;
 use Core\Router;
 
+$config = require base_url("config.php");
+
+$db = new Database($config);
+
+$data = $db->query("Select * from products where id = :id", [":id" => $_GET["id"]])->fetch();
+
+//dd($data);
 
 $router = new Router();
 

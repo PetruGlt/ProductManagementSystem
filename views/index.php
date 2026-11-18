@@ -81,13 +81,6 @@ $entries = [
                 'availabilityDate' => '15.11.2026',
         ],
 ];
-
-class Product{
-    private $id;
-    private $name;
-    private $price;
-}
-
 ?>
 <!DOCTYPE html>
 <html lang="en">
