@@ -1,0 +1,85 @@
+body {
+    background-color: #f4f3f3;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+tr:hover:nth-child(even) {
+    background-color: rgb(223 223 223 / 0.6);
+}
+
+tr:hover:nth-child(odd) {
+    background-color: rgb(220 220 220 / 0.34);
+}
+
+tr {
+    transition: background-color 0.25s;
+}
+td {
+    transition: color 0.25s;
+    cursor: crosshair;
+}
+td:hover {
+    color: rgb(43 42 42 / 0.76);
+}
+
+table, th, td {
+    padding: 8px;
+    text-align: center;
+    border: 1px solid rgb(0 0 0 / 0.15); /*maybe delete? */
+}
+th {
+    background-color: rgb(119 117 117 / 0.3);
+}
+
+tr:nth-child(even) {
+    background-color: rgb(236 236 236 / 0.4);
+}
+
+
+h1 {
+    text-align: center;
+}
+
+nav a{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    border-radius: 10px;
+    color: rgb(255 255 255 / 0.91);
+    background-color: rgb(108 109 112 / 0.63);
+    border: 1px solid rgb(108 109 112 / 0.2);
+    width: 90px;
+    height: 30px;
+    font-weight: bolder;
+}
+
+.navigationBar {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    padding: 10px 0;
+}
+
+#searchBar {
+    border: 2px rgb(108 109 112 / 0.2) solid;
+    width: 400px;
+    height: 40px;
+    border-radius: 15px;
+    background-color: rgb(220 220 220 / 0.42);
+    padding: 10px;
+}
+
+#separatorNavbar {
+    width: 2px;
+    height: 30px;
+    background-color: rgb(108 109 112 / 0.63);
+    border: 1px solid rgb(220 220 220 / 0.42);
+    border-radius: 15px;
+}
