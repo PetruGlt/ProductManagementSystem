@@ -1,3 +1,8 @@
+<?php //foreach ($entries as $entry) {
+//    $result[] = $entry['id'];
+//    }
+//    dd($result);?>
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -16,10 +21,9 @@
             <div class="navigationBar">
                 <input type="search" placeholder="Search by name.." id="searchBar" style="" />
                 <span id="separatorNavbar" ></span>
-                <a href="#">Home</a>
+                <a href="/">Home</a>
                 <a href="#">Filter</a>
-                <a href="#">Add</a>
-
+                <a href="/products/create">Add</a>
             </div>
         <hr>
     </nav>
@@ -37,7 +41,7 @@
     <?php foreach ($entries as $entry): ?>
         <tr>
             <td>
-                <input type="checkbox">
+                <input type="checkbox" id="<?php $entry["id"]; ?>" value="<?php $entry["id"]; ?>"/>
             </td>
             <td><?= $entry['name']?></td>
             <td><?= $entry['description']?></td>

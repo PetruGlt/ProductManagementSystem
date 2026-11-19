@@ -90,3 +90,44 @@ nav a{
     border: 1px solid rgb(220 220 220 / 0.42);
     border-radius: 15px;
 }
+
+form {
+    display: flex;
+    justify-content: space-evenly;
+    flex-direction: column;
+    align-items: center;
+}
+
+form input{
+    border: 2px rgb(108 109 112 / 0.2) solid;
+    width: 400px;
+    height: 40px;
+    border-radius: 15px;
+    background-color: rgb(220 220 220 / 0.42);
+    padding: 10px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+#image_path::file-selector-button {
+    border-radius: 40px;
+    padding: 2% 20px;
+    margin-right: 50px;
+    margin-top:1px;
+}
+
+
+.stock_details {
+    display: flex;
+    flex-direction: row;
+    text-align: center;
+    justify-content: space-between;
+}
+.stock_details input {
+    width: 50%;
+    height: 60%;
+    margin-right: 50px;
+}
+.stock_details label {
+    width: 100%;
+}

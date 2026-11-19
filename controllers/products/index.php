@@ -13,10 +13,10 @@ foreach ($data as $product) {
     $entries[] = $product;
 }
 
-$mock_products = require base_url("test_data.php");
-
-foreach ($mock_products as $mock_product){
-    $entries[] = $mock_product;
-}
+//$mock_products = require base_url("test_data.php");
+//
+//foreach ($mock_products as $mock_product){
+//    $entries[] = $mock_product;
+//}
 
 view("index.php", ['entries' => $entries] );
