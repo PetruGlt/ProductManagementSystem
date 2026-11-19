@@ -1,6 +1,6 @@
 <?php
 use Core\Database;
-
+//dd($_POST);
 // TODO: use a unique db instance (implement singleton)
 $config = require base_url("config.php");
 

@@ -19,8 +19,8 @@
 <h2 style="text-align: center">Edit the product with ID: #<?= $product['id'] ?></h2>
 
 <!--TODO: This must be a PUT request-->
-<form method="post" action="/products">
-
+<form method="post" action="/product">
+    <input type="hidden" name="_method" value="PUT">
     <input type="hidden" name="id" value="<?= $product['id'] ?>">
     <input type="text" placeholder="Name" required id="name" name="name" value="<?= $product['name'] ?>">
     <input type="text" placeholder="Description" id="description" name="description" value="<?= $product['description'] ?>">

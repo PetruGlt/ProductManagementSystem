@@ -35,6 +35,11 @@
         <li><?= $key . " : " . $value?></li>
     <?php endforeach ?>
 </ul>
+<form method="post" action="/product">
+    <input type="hidden" name="_method" value="DELETE">
+    <input type="hidden" name="id" value="<?= $product['id'] ?>">
+    <button type="submit">Delete</button>
+</form>
 
 </body>
 </html>

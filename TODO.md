@@ -1,0 +1,27 @@
+- [ ] Validation
+- [ ] Update views (using Partials)
+- [ ] htmlspecialchars on display
+- [ ] upload and display images 
+  - PHP Advanced https://www.w3schools.com/php/php_file_upload.asp
+- [ ] filter products by name (searchbar)
+  - must have in their name the searched word
+- [ ] filter when pressing on th column name
+- [ ] server-side pagination 
+  - a number of items per page
+  - previous/next page
+  - page numbers
+- [ ] confirmation modal on delete
+- [ ] bulk-operations when selecting multiple checkboxes
+    - bulk-delete
+    - bulk-edit
+- [ ] better styling
+- [ ] ensure mobile compatibility
+  - CSS grid/flexbox
+  - Media Queries
+- [ ] Display success/error messages for operations
+- [ ] optimized sql queries
+- [ ] AJAX for product
+  - listing
+  - creation
+  - updating
+  - deletion
