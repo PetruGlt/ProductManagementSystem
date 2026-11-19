@@ -18,11 +18,14 @@
     <nav>
         <hr>
             <div class="navigationBar">
+                <a href="/">Home</a>
+                <a href="/products/create">Add</a>
+                <a href="#">Search</a>
+                <span id="separatorNavbar" ></span>
                 <input type="search" placeholder="Search by name.." id="searchBar" style="" />
                 <span id="separatorNavbar" ></span>
-                <a href="/">Home</a>
-                <a href="#">Filter</a>
-                <a href="/products/create">Add</a>
+                <a href="#">Delete</a>
+                <a href="#">Edit</a>
             </div>
         <hr>
     </nav>

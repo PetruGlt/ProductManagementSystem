@@ -22,7 +22,7 @@
             <button type="submit"> Search </button>
             <span id="separatorNavbar" ></span>
             <a href="/">Home</a>
-            <a href="#">Filter</a>
+            <a href="/products/edit?id=<?= $product['id'] ?>">Edit</a>
             <a href="/products/create">Add</a>
         </div>
         <hr>
