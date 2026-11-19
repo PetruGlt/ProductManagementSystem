@@ -18,7 +18,7 @@ $config = require base_url("config.php");
 $router = new Router();
 
 
-$uri = $_SERVER['REQUEST_URI'];
+$uri = parse_url($_SERVER['REQUEST_URI'])['path'];
 $method = $_SERVER['REQUEST_METHOD'];
 
 $routes = require base_url("routes.php");

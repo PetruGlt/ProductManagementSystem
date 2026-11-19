@@ -19,4 +19,4 @@ foreach ($data as $product) {
 //    $entries[] = $mock_product;
 //}
 
-view("index.php", ['entries' => $entries] );
+view("products/index.view.php", ['entries' => $entries] );

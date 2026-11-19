@@ -3,7 +3,6 @@
 //    }
 //    dd($result);?>
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -43,7 +42,7 @@
             <td>
                 <input type="checkbox" id="<?php $entry["id"]; ?>" value="<?php $entry["id"]; ?>"/>
             </td>
-            <td><?= $entry['name']?></td>
+            <td><a href="/product?id=<?= $entry["id"]; ?>"><?= $entry['name']?></a></td>
             <td><?= $entry['description']?></td>
             <td><?= $entry['image_path']?></td>
             <td><?= $entry['price']?> RON</td>
