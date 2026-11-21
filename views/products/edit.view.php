@@ -25,6 +25,8 @@
     <input type="text" placeholder="Name" required id="name" name="name" value="<?= $product['name'] ?>">
     <input type="text" placeholder="Description" id="description" name="description" value="<?= $product['description'] ?>">
     <input type="number" placeholder="Price" required id="price" name="price" value="<?= $product['price'] ?>">
+
+    <label for="image_path">Current file: <?= $product['image_path'] ?></label>
     <input type="file" id="image_path" name="image_path" value="<?= $product['image_path'] ?>">
 
     <div class="stock_details">

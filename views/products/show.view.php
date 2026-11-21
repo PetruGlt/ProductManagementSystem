@@ -1,7 +1,8 @@
 <?php //foreach ($entries as $entry) {
 //    $result[] = $entry['id'];
 //    }
-//    dd($result);?>
+//    dd($result);
+?>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -35,6 +36,7 @@
         <li><?= $key . " : " . $value?></li>
     <?php endforeach ?>
 </ul>
+<img src="<?= "/uploads/{$product['image_path']}" ?>" width="80%" height="60%">
 <form method="post" action="/product">
     <input type="hidden" name="_method" value="DELETE">
     <input type="hidden" name="id" value="<?= $product['id'] ?>">

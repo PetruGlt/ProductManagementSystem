@@ -1,0 +1,59 @@
+<?php
+
+namespace Core;
+
+class Validator
+{
+    public static function name($str){
+        $name = trim($str);
+        return $name ?? '';
+    }
+
+    public static function value($val, $min=0, $max=INF){
+        $val = trim($val);
+        return $val <= $max && $val >= $min;
+    }
+
+    public static function available_date($date){
+        $date = trim($date);
+        $date = explode('-', $date);
+
+        $year = (int)$date[0];
+        $month = (int)$date[1];
+        $day = (int)$date[2];
+//        echo checkdate($month, $day, $year);
+//        echo $year;
+//        echo self::value($year,2026, 2030) ?  'ok' : 'not ok';
+        return checkdate($month, $day, $year) && self::value($year,2026, 2030);
+    }
+
+    public static function uploaded_file($target_file, $acceptedTypes = ['png', 'jpeg', 'jpg']){
+
+        $imageFileType = strtolower(pathinfo($target_file,PATHINFO_EXTENSION));
+
+        if(isset($_POST["submit"])) {
+            $check = getimagesize($_FILES["image_path"]["tmp_name"]);
+            if($check === false) {
+                return "File is not an image.";
+            }
+        }
+
+        $check = false;
+        foreach ($acceptedTypes as $type){
+            if ($imageFileType == $type ) {
+                $check= true;
+            }
+        }
+        if(!$check){
+            return "Invalid file type.";
+        }
+
+        if (file_exists($target_file)) {
+            return "File already exists.";
+        }
+
+
+
+        return false;
+    }
+}

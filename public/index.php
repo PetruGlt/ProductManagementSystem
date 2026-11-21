@@ -3,6 +3,7 @@ const BASE_PATH = __DIR__ . '/../';
 require BASE_PATH . "functions.php";
 require base_url("Core/Router.php");
 require base_url("Core/Database.php");
+require base_url("Core/Validator.php");
 
 use Core\Database;
 use Core\Router;

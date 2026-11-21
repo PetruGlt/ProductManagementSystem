@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,9 +12,18 @@
     <h1>Product Management System</h1>
 </header>
 <hr style = "margin-bottom: 40px">
+
+<?php
+if(!empty($errors)){
+    foreach($errors as $error){
+        echo $error;
+    }
+}
+?>
+
 <h4><a href="/">Go back</a></h4>
 <h2 style="text-align: center">Add a product</h2>
-<form method="post" action="/product">
+<form method="post" action="/product" enctype="multipart/form-data">
 
     <input type="text" placeholder="Name" required id="name" name="name">
     <input type="text" placeholder="Description" id="description" name="description">
@@ -29,7 +37,7 @@
         <label for="stock_status">In stock</label>
         <input type="checkbox" id="stock_status" name="stock_status" value="off">
     </div>
-    <button type="submit">Add</button>
+    <button type="submit" value="Upload_image" name="submit">Add</button>
 </form>
 
 </body>

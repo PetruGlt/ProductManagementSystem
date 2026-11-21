@@ -47,7 +47,7 @@
             </td>
             <td><a href="/product?id=<?= $entry["id"]; ?>"><?= $entry['name']?></a></td>
             <td><?= $entry['description']?></td>
-            <td><?= $entry['image_path']?></td>
+            <td><img src="<?= "/uploads/{$entry['image_path']}"?>" width="40px" height="40px"></td>
             <td><?= $entry['price']?> RON</td>
             <td><?= $entry['stock_status']?></td>
             <td><?= $entry['availability_date']?></td>
