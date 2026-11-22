@@ -4,39 +4,21 @@
 //    dd($result);
 ?>
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Interview Project</title>
-    <style>
-        <?php style('style.css') ?>
-    </style>
-</head>
-<body>
-<header>
-    <h1>Product Management System</h1>
-    <nav>
-        <hr>
-        <div class="navigationBar">
-            <input type="search" placeholder="Search by name.." id="searchBar" style="" />
-            <button type="submit"> Search </button>
-            <span id="separatorNavbar" ></span>
-            <a href="/">Home</a>
-            <a href="/products/edit?id=<?= $product['id'] ?>">Edit</a>
-            <a href="/products/create">Add</a>
-        </div>
-        <hr>
-    </nav>
-</header>
+<?php
+view('partials/head.php');
+view('partials/nav.php');
+?>
+
 
 <!--TODO: Make this look nice-->
 <ul>
     <?php foreach ($product as $key => $value) : ?>
-        <li><?= $key . " : " . $value?></li>
+        <li><?= $key . " : " . htmlspecialchars($value)?></li>
     <?php endforeach ?>
 </ul>
-<img src="<?= "/uploads/{$product['image_path']}" ?>" width="80%" height="60%">
+<?php if ($product["image_path"]){ ?>
+    <img src="<?= "/uploads/{$product['image_path']}"?>" width="30%" alt=" No photo for this product">
+<?php }?>
 <form method="post" action="/product">
     <input type="hidden" name="_method" value="DELETE">
     <input type="hidden" name="id" value="<?= $product['id'] ?>">
@@ -45,3 +27,22 @@
 
 </body>
 </html>
+
+<script>
+    const searchBar = document.getElementById('searchBar');
+    const separators = document.querySelectorAll('.separatorNavbar');
+    const searchButton = document.getElementById('searchButton');
+    const mainButtons = document.querySelectorAll('.mainButtons');
+    const editButton = document.getElementById("edit");
+    separators.forEach(i => {
+        i.hidden = true;
+    });
+    searchBar.hidden = true;
+
+    mainButtons.forEach(button => {
+        button.hidden = true;
+    })
+
+    editButton.setAttribute('href',"/products/edit?id=<?= $product['id'] ?>");
+
+</script>

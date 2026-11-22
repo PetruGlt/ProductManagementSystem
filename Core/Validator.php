@@ -4,11 +4,16 @@ namespace Core;
 
 class Validator
 {
-    public static function name($str){
+    public static function name($str, $min=3, $max=100){
         $name = trim($str);
         return $name ?? '';
     }
 
+    public static function description($str, $min=20, $max=1000){
+        $desc = trim($str);
+
+        return (strlen($desc) >= $min && strlen($desc)<=$max ) ?? false;
+    }
     public static function value($val, $min=0, $max=INF){
         $val = trim($val);
         return $val <= $max && $val >= $min;
@@ -27,7 +32,8 @@ class Validator
         return checkdate($month, $day, $year) && self::value($year,2026, 2030);
     }
 
-    public static function uploaded_file($target_file, $acceptedTypes = ['png', 'jpeg', 'jpg']){
+    // $unique=false -> The same photo can be used by multiple products (default)
+    public static function uploaded_file($target_file, $acceptedTypes = ['png', 'jpeg', 'jpg'], $unique = false){
 
         $imageFileType = strtolower(pathinfo($target_file,PATHINFO_EXTENSION));
 
@@ -48,11 +54,9 @@ class Validator
             return "Invalid file type.";
         }
 
-        if (file_exists($target_file)) {
+        if ($unique && file_exists($target_file)) {
             return "File already exists.";
         }
-
-
 
         return false;
     }

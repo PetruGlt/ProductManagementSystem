@@ -83,7 +83,7 @@ nav a{
     padding: 10px;
 }
 
-#separatorNavbar {
+.separatorNavbar {
     width: 2px;
     height: 30px;
     background-color: rgb(108 109 112 / 0.63);
@@ -130,4 +130,15 @@ form input{
 }
 .stock_details label {
     width: 100%;
+}
+
+nav a.options[hidden] {
+    display: none;
+}
+nav #searchBar[hidden] {
+    display: none;
+}
+
+.mainButtons[hidden] {
+    display: none;
 }

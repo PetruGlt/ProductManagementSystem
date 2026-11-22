@@ -1,7 +1,7 @@
-- [ ] Validation
-- [ ] Update views (using Partials)
-- [ ] htmlspecialchars on display
-- [ ] upload and display images 
+- [x] Validation
+- [x] Update views (using Partials)
+- [x] htmlspecialchars on display
+- [x] upload and display images 
   - PHP Advanced https://www.w3schools.com/php/php_file_upload.asp
 - [ ] filter products by name (searchbar)
   - must have in their name the searched word

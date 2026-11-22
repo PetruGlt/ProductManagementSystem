@@ -1,17 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Interview Project</title>
-    <style>
-        <?php style('style.css') ?>
-    </style>
-</head>
-<body>
-<header>
-    <h1>Product Management System</h1>
-</header>
-<hr style = "margin-bottom: 40px">
+<?php
+view('/partials/head.php');
+view('/partials/nav.php');
+?>
 
 <?php
 if(!empty($errors)){
@@ -21,13 +11,12 @@ if(!empty($errors)){
 }
 ?>
 
-<h4><a href="/">Go back</a></h4>
 <h2 style="text-align: center">Add a product</h2>
 <form method="post" action="/product" enctype="multipart/form-data">
 
-    <input type="text" placeholder="Name" required id="name" name="name">
+    <input type="text" placeholder="Name" id="name" name="name" required>
     <input type="text" placeholder="Description" id="description" name="description">
-    <input type="number" placeholder="Price" required id="price" name="price">
+    <input type="number" placeholder="Price" id="price" name="price" required step="0.01">
     <input type="file" id="image_path" name="image_path">
 
     <div class="stock_details">
@@ -42,3 +31,25 @@ if(!empty($errors)){
 
 </body>
 </html>
+
+<script>
+    const searchBar = document.getElementById('searchBar');
+    const separators = document.querySelectorAll('.separatorNavbar');
+    const searchButton = document.getElementById('searchButton');
+    const mainButtons = document.querySelectorAll('.mainButtons');
+    const options = document.querySelectorAll('.options');
+
+    separators.forEach(i => {
+        i.hidden = true;
+    });
+    searchBar.hidden = true;
+
+    mainButtons.forEach(button => {
+        button.hidden = true;
+    })
+
+    options.forEach(button => {
+        button.hidden = true;
+    })
+
+</script>
