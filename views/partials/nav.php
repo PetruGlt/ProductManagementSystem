@@ -1,7 +1,7 @@
 <nav>
     <hr>
     <div class="navigationBar">
-        <a href="/">Home</a>
+        <a href="/" id="homeButton">Home</a>
         <a href="/products/create" class="mainButtons">Add</a>
         <a href="#" id="searchButton" class="mainButtons">Search</a>
         <span class="separatorNavbar"  ></span>

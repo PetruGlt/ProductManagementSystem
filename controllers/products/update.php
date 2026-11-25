@@ -24,7 +24,7 @@ if (!Validator::value($_POST['price'], 0 , 999999)){
 if (!Validator::name($_POST['name'])){
     $errors['name'] = 'Not a valid name. Length must be between 3 and 100 characters';
 }
-if (!Validator::description($_POST['name'])){
+if (!Validator::description($_POST['description'])){
     $errors['description'] = 'Invalid description. Length must be between 20 and 1.000 characters';
 }
 
@@ -59,7 +59,9 @@ if ($_FILES["image_path"]["size"] > 0) {
 }
 ;
 // until here
-$file_path=$db->query('select image_path from products where id = ' . $_POST['id'])->fetch() ?? '';
+$file_path= $db->query("select image_path from products where id = :id", [
+    ':id' => $_POST['id']
+])->fetch() ?? '';
 
 
 $db->query("UPDATE products set 

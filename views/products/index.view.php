@@ -48,7 +48,9 @@ view('/partials/nav.php');
     const searchBar = document.getElementById('searchBar');
     const separators = document.querySelectorAll('.separatorNavbar');
     const searchButton = document.getElementById('searchButton');
+    const homeButton = document.getElementById('homeButton');
 
+    homeButton.hidden = true;
     separators[0].hidden = true;
     searchBar.hidden = true;
 

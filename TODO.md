@@ -5,11 +5,8 @@
   - PHP Advanced https://www.w3schools.com/php/php_file_upload.asp
 - [ ] filter products by name (searchbar)
   - must have in their name the searched word
-- [ ] filter when pressing on th column name
-- [ ] server-side pagination 
+- [x] server-side pagination 
   - a number of items per page
-  - previous/next page
-  - page numbers
 - [ ] confirmation modal on delete
 - [ ] bulk-operations when selecting multiple checkboxes
     - bulk-delete
@@ -22,6 +19,8 @@
 - [ ] optimized sql queries
 - [ ] AJAX for product
   - listing
+      - previous/next page
+      - page numbers
   - creation
   - updating
   - deletion
