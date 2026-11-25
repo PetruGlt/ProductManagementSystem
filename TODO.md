@@ -4,7 +4,7 @@
 - [x] upload and display images 
   - PHP Advanced https://www.w3schools.com/php/php_file_upload.asp
 - [x] singleton for db instance
-- [ ] filter products by name (searchbar)
+- [x] filter products by name (searchbar)
   - must have in their name the searched word
 - [x] server-side pagination 
   - a number of items per page
