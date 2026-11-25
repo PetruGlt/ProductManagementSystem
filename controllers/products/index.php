@@ -1,12 +1,11 @@
 <?php
 
 $entries = [];
-use Core\Database;
+
+use Core\App;
 use Core\Validator;
 
-$config = require base_url("config.php");
-
-$db = new Database($config);
+$db = App::resolve('Core\Database');
 
 $totalItems = $db->query("SELECT count(*) as total_products FROM products")->fetch();
 

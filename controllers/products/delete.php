@@ -1,12 +1,8 @@
 <?php
-use Core\Database;
 //dd($_POST);
-// TODO: use a unique db instance (implement singleton)
-$config = require base_url("config.php");
+use Core\App;
 
-$db = new Database($config);
-
-// TODO: add validation logic
+$db = App::resolve('Core\Database');
 
 $db->query("delete from products WHERE id = :id", [
     ':id' => $_POST['id']

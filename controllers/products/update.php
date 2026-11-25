@@ -1,17 +1,12 @@
 <?php
-use Core\Database;
+use Core\App;
 use Core\Validator;
 
-//dd($_POST);
-// TODO: use a unique db instance (implement singleton)
-$config = require base_url("config.php");
-
-$db = new Database($config);
+$db = App::resolve('Core\Database');
 
 $product = $db->query("SELECT * FROM products WHERE id = :id", [
     'id' => $_POST['id']
 ])->fetch();
-// TODO: add validation logic
 
 $errors = [];
 
@@ -35,7 +30,7 @@ if ($_FILES["image_path"]["size"] > 0) {
     $target_file = $target_dir . basename($_FILES["image_path"]["name"]);
 
     // Unique photo for each product
-//    $uploadError = Validator::uploaded_file($target_file,$acceptedTypes = ['png', 'jpeg', 'jpg'], $unique = true);
+    $uploadError = Validator::uploaded_file($target_file,$acceptedTypes = ['png', 'jpeg', 'jpg'], $unique = true);
 
     // The same photo can be used by multiple products (default)
     $uploadError = Validator::uploaded_file($target_file);

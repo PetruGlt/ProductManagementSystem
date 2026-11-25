@@ -1,12 +1,7 @@
 <?php
-use Core\Database;
+use Core\App;
 
-// TODO: use a unique db instance (implement singleton)
-$config = require base_url("config.php");
-
-$db = new Database($config);
-
-// TODO: add validation logic
+$db = App::resolve('Core\Database');
 
 $product = $db->query("SELECT * FROM products where id = :id",
     [

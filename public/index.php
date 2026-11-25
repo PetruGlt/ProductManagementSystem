@@ -4,6 +4,8 @@ require BASE_PATH . "functions.php";
 require base_url("Core/Router.php");
 require base_url("Core/Database.php");
 require base_url("Core/Validator.php");
+require base_url("Core/Container.php");
+require base_url("Core/App.php");
 
 use Core\Database;
 use Core\Router;
@@ -15,6 +17,8 @@ $config = require base_url("config.php");
 //$data = $db->query("Select * from products where id = 1", [":id" => $_GET["id"]])->fetch();
 
 //dd($data);
+
+require base_url("bootstrap.php");
 
 $router = new Router();
 
