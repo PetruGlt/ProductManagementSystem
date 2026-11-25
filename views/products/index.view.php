@@ -104,6 +104,9 @@ view('/partials/nav.php');
         itemsPerPage.innerHTML = '';
 
         for (i = 1; i <= totalItems/5+1; i++) {
+            if (i>10) {
+                break;
+            }
             option = document.createElement('option');
             option.value = i*5;
             option.textContent = i*5;
@@ -132,38 +135,27 @@ view('/partials/nav.php');
         loadProducts(page,limit);
     }
 
+    var searchDict = new Map();
+    var searchKeyword ='';
+
     function loadProducts(page, limit) {
         const xhr = new XMLHttpRequest();
-        xhr.open('GET', '/?page=' + page + '&limit=' + limit);
+        xhr.open('GET', '/?page=' + page + '&limit=' + limit + '&search=' + encodeURIComponent(searchKeyword));
         xhr.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
         xhr.onload = function () {
             const data = JSON.parse(this.responseText);
             currentPage=data.currentPage;
             totalPages = data.totalPages;
             totalItems = data.totalItems;
+
+            page = currentPage;
             pagesSelection(pageSelector, totalPages);
 
             if (totalItems !== lastTotalItems){
                 limitSelection(itemsPerPage, totalItems);
                 lastTotalItems = totalItems;
             }
-
             renderTableData(data.entries);
-
-            // testing
-            console.log(data.entries[0].name);
-            name = data.entries[0].name;
-            words = name.split(" ");
-            console.log(words);
-            searchDict = new Map();
-            for (i = 0; i < data.entries.length; i++){
-                name = data.entries[i].name;
-                words = name.split(" ");
-                id=data.entries[i].id;
-                searchDict.set(id, words);
-                console.log(data.entries[i].name);
-            }
-            console.log(searchDict);
         };
         xhr.send();
     }
@@ -182,6 +174,15 @@ view('/partials/nav.php');
 
     function renderTableData(dbEntries){
         tbody.innerHTML = '';
+
+        if (dbEntries.length === 0){
+            row = document.createElement('tr');
+            const emptyCell = document.createElement('td');
+            emptyCell.colspan = '7';
+            emptyCell.textContent = 'No products found.';
+            row.appendChild(emptyCell);
+            tbody.appendChild(row);
+        }
 
         dbEntries.forEach(entry => {
             currentRow = document.createElement('tr');
@@ -232,6 +233,12 @@ view('/partials/nav.php');
     separators[0].hidden = true;
     searchBar.hidden = true;
 
+    searchBar.addEventListener('change', function(){
+        searchKeyword = searchBar.value.trim().toLowerCase();
+        page = 1;
+        loadProducts(page, limit);
+    });
+
     searchButton.addEventListener('click', () => {
         separators[0].hidden = !separators[0].hidden;
         searchBar.hidden = !searchBar.hidden;
@@ -239,7 +246,15 @@ view('/partials/nav.php');
         if (!searchBar.hidden) {
             searchBar.focus();
         }
+        else if (searchKeyword !== ''){
+            searchBar.value = '';
+            searchKeyword = '';
+            page=1;
+            loadProducts(page, limit);
+        }
     });
+
+
 
     // options (delete, edit) buttons appear on selecting at least one product
     const checkboxes = document.querySelectorAll('.checkboxes');
@@ -274,6 +289,22 @@ view('/partials/nav.php');
         updateOptions();
     })
     updateOptions();
+
+    //
+    // function findWordInName(searchDict, keyword){
+    //     const matchedIDs = []
+    //     const target = keyword;
+    //
+    //     for ( [id, words] of searchDict){
+    //         const found= words.some(word=>word.toLowerCase().includes(target))
+    //         if(found){
+    //             matchedIDs.push(id);
+    //         }
+    //     }
+    //     console.log(matchedIDs)
+    // }
+
+
 
 </script>
 
