@@ -142,3 +142,11 @@ nav #searchBar[hidden] {
 .mainButtons[hidden] {
     display: none;
 }
+#mainTable {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+#tableIndexControls {
+    margin-top: 20px;
+}

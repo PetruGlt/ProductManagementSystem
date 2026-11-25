@@ -16,7 +16,7 @@ if (!Validator::value($_POST['price'], 0 , 999999)){
 if (!Validator::name($_POST['name'])){
     $errors['name'] = 'Not a valid name. Length must be between 3 and 100 characters';
 }
-if (!Validator::description($_POST['name'])){
+if (!Validator::description($_POST['description'])){
     $errors['description'] = 'Invalid description. Length must be between 20 and 1.000 characters';
 }
 
