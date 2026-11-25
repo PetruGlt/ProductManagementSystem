@@ -30,7 +30,7 @@ if ($_FILES["image_path"]["size"] > 0) {
     $target_file = $target_dir . basename($_FILES["image_path"]["name"]);
 
     // Unique photo for each product
-    $uploadError = Validator::uploaded_file($target_file,$acceptedTypes = ['png', 'jpeg', 'jpg'], $unique = true);
+//    $uploadError = Validator::uploaded_file($target_file,$acceptedTypes = ['png', 'jpeg', 'jpg'], $unique = true);
 
     // The same photo can be used by multiple products (default)
     $uploadError = Validator::uploaded_file($target_file);
@@ -41,19 +41,22 @@ if ($_FILES["image_path"]["size"] > 0) {
         $errors['image_path'] = 'Failed uploading file';
     }
 
-    if (! empty($errors)){
 
-        view("products/edit.view.php", [
-            'product' => $product,
-            'errors' => $errors
-        ]);
-        return;
-    }
 
     $img_name = basename($_FILES["image_path"]["name"]);
 }
-;
-// until here
+
+if (! empty($errors)){
+    if(isAjax()){
+        json_response(['errors' => $errors], 422);
+    }
+    view("products/edit.view.php", [
+        'product' => $product,
+        'errors' => $errors
+    ]);
+    return;
+}
+
 $file_path= $db->query("select image_path from products where id = :id", [
     ':id' => $_POST['id']
 ])->fetch() ?? '';
@@ -72,10 +75,12 @@ $db->query("UPDATE products set
                         ':price' => $_POST['price'],
                         ':image_path' => $img_name ?? $file_path['image_path'],
                         ':availability_date' => $_POST['availability_date'],
-                        ':stock_status' => $_POST['stock_status'] ? 1 : 0,
+                        ':stock_status' => isset($_POST['stock_status']) ? 1 : 0,
                         ':id' => $_POST['id']
                     ]);
-
+if(isAjax()){
+    json_response(['success' => true]);
+}
 
 header('location: /product?id=' . $_POST['id']);
 exit();

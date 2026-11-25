@@ -10,7 +10,7 @@ $errors = [];
 if (!Validator::available_date($_POST['availability_date'])){
     $errors['availability_date'] = 'Not a valid date';
 }
-if (!Validator::value($_POST['price'], 0 , 999999)){
+if (!Validator::value($_POST['price'], 0 , 99999)){
     $errors['price'] = 'Not a valid price';
 }
 if (!Validator::name($_POST['name'])){
@@ -37,6 +37,9 @@ if($_FILES["image_path"]["size"] > 0) {
 }
 
 if (!empty($errors)) {
+    if (isAjax()) {
+        json_response(['errors' => $errors], 422);
+    }
     view("products/create.view.php", [
         'errors' => $errors
     ]);
@@ -59,6 +62,9 @@ $db->query("INSERT INTO products(
         'stock_status' => isset($_POST['stock_status']) ? 1 : 0
     ]);
 
+if(isAjax()){
+    json_response(['success' => true]);
+}
 
 header('location: /');
 exit();

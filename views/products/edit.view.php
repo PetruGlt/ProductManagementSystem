@@ -15,7 +15,8 @@ if(!empty($errors)){
 
 <h2 style="text-align: center">Edit the product with ID: #<?= $product['id'] ?></h2>
 
-<form method="post" action="/product" enctype="multipart/form-data">
+<form method="post" action="/product" enctype="multipart/form-data" id="editProductForm">
+    <p id="errors" style="color: red"></p>
     <input type="hidden" name="_method" value="PUT">
     <input type="hidden" name="id" value="<?= $product['id'] ?>">
     <input type="text" placeholder="Name" required id="name" name="name" value="<?= $product['name'] ?>">
@@ -36,7 +37,7 @@ if(!empty($errors)){
         <label for="stock_status">In stock</label>
         <input type="checkbox" id="stock_status" name="stock_status" value="<?= $product['stock_status'] ?>">
     </div>
-    <button type="submit" value="Upload_image" name="submit">Add</button>
+    <button type="button" onclick="updateProduct()">Save</button>
 </form>
 
 </body>
@@ -58,5 +59,53 @@ if(!empty($errors)){
     })
 
     editButton.hidden = true;
+
+    function updateProduct() {
+        const form = document.getElementById('editProductForm');
+        const formData = new FormData(form);
+        formData.append('submit', 'Add');
+
+        const req = new XMLHttpRequest();
+        req.open('POST', '/product');
+        req.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
+        req.onload = function () {
+            if (this.status == 200){
+                window.location = '/product?id=' + formData.get('id');
+            }else{
+                const data = JSON.parse(this.responseText);
+                let text = '';
+                for (let field in data.errors) {
+                    text+= data.errors[field] + '<br>';
+                }
+                document.getElementById('errors').innerHTML = text;
+            }
+        }
+        req.send(formData);
+    }
+
+    deleteButton = document.getElementById("delete");
+
+    deleteButton.addEventListener("click", deleteProduct);
+
+    function deleteProduct(){
+
+        if(!confirm("Are you sure you want to delete this product?")){
+            return;
+        }
+
+        const req = new XMLHttpRequest();
+
+        req.open('POST', '/product');
+        req.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
+        req.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
+        req.onload = function () {
+            if (this.status == 200){
+                window.location= '/';
+            }else{
+                alert("Could not delete this product");
+            }
+        };
+        req.send('_method=DELETE&id=<?= $product['id'] ?>');
+    }
 
 </script>

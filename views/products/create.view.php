@@ -4,16 +4,16 @@ view('/partials/nav.php');
 ?>
 
 <?php
-if(!empty($errors)){
-    foreach($errors as $error){
-        echo $error;
-    }
-}
-?>
+//if(!empty($errors)){
+//    foreach($errors as $error){
+//        echo $error;
+//    }
+//}
+//?>
 
 <h2 style="text-align: center">Add a product</h2>
-<form method="post" action="/product" enctype="multipart/form-data">
-
+<form method="post" action="/product" enctype="multipart/form-data" id="createProductForm">
+    <p id="errors" style="color: red"></p>
     <input type="text" placeholder="Name" id="name" name="name" required>
     <input type="text" placeholder="Description" id="description" name="description">
     <input type="number" placeholder="Price" id="price" name="price" required step="0.01">
@@ -24,9 +24,9 @@ if(!empty($errors)){
         <input type="date" id="availability_date" value="<?= date('Y-m-d')?>" name="availability_date">
 
         <label for="stock_status">In stock</label>
-        <input type="checkbox" id="stock_status" name="stock_status" value="off">
+        <input type="checkbox" id="stock_status" name="stock_status" value="1">
     </div>
-    <button type="submit" value="Upload_image" name="submit">Add</button>
+    <button type="button" onclick="createProduct()" >Add</button>
 </form>
 
 </body>
@@ -51,5 +51,28 @@ if(!empty($errors)){
     options.forEach(button => {
         button.hidden = true;
     })
+
+    function createProduct() {
+        const form = document.getElementById('createProductForm');
+        const formData = new FormData(form);
+        formData.append('submit', 'Add');
+
+        const req = new XMLHttpRequest();
+        req.open('POST', '/product');
+        req.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
+        req.onload = function () {
+            if (this.status == 200){
+                window.location = '/';
+            }else{
+                const data = JSON.parse(this.responseText);
+                let text = '';
+                for (let field in data.errors) {
+                    text+= data.errors[field] + '<br>';
+                }
+                document.getElementById('errors').innerHTML = text;
+            }
+        }
+        req.send(formData);
+    }
 
 </script>
