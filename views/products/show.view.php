@@ -44,29 +44,6 @@ view('partials/nav.php');
     })
 
     editButton.setAttribute('href',"/products/edit?id=<?= $product['id'] ?>");
-
-    deleteButton = document.getElementById("delete");
-
-    deleteButton.addEventListener("click", deleteProduct);
-
-    function deleteProduct(){
-
-        if(!confirm("Are you sure you want to delete this product?")){
-            return;
-        }
-
-        const req = new XMLHttpRequest();
-
-        req.open('POST', '/product');
-        req.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
-        req.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
-        req.onload = function () {
-            if (this.status == 200){
-                window.location= '/';
-            }else{
-                alert("Could not delete this product");
-            }
-        };
-        req.send('_method=DELETE&id=<?= $product['id'] ?>');
-    }
 </script>
+
+<script src="/scripts/deleteProduct.js"></script>

@@ -8,7 +8,6 @@
         <input type="search" placeholder="Search by name.." id="searchBar"/>
         <span class="separatorNavbar" ></span>
         <a href="#" class="options" id="delete">Delete</a>
-        <a href="#" class="options" id="edit">Edit</a>
     </div>
     <hr>
 </nav>
