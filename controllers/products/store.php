@@ -33,14 +33,14 @@ if($_FILES["image_path"]["size"] > 0) {
         $errors['image_path'] = 'Failed uploading file';
     }
 
-    if (!empty($errors)) {
-        view("products/create.view.php", [
-            'errors' => $errors
-        ]);
-        return;
-    }
-
     $img_name = basename($_FILES["image_path"]["name"]);
+}
+
+if (!empty($errors)) {
+    view("products/create.view.php", [
+        'errors' => $errors
+    ]);
+    return;
 }
 
 $db->query("INSERT INTO products(
@@ -54,9 +54,9 @@ $db->query("INSERT INTO products(
         'name' => $_POST['name'],
         'description' => $_POST['description'],
         'price' => $_POST['price'],
-        'image_path' => $img_name ?? $_POST['image_path'],
+        'image_path' => $img_name ?? null,
         'availability_date' => $_POST['availability_date'],
-        'stock_status' => $_POST['stock_status'] ? 1 : 0
+        'stock_status' => isset($_POST['stock_status']) ? 1 : 0
     ]);
 
 

@@ -8,20 +8,20 @@
   - must have in their name the searched word
 - [x] server-side pagination 
   - a number of items per page
+- [ ] AJAX for product
+  - listing
+    - previous/next page
+    - page numbers
+  - creation
+  - updating
+  - deletion
 - [ ] confirmation modal on delete
 - [ ] bulk-operations when selecting multiple checkboxes
     - bulk-delete
     - bulk-edit
+- [ ] optimized sql queries
+- [ ] Display success/error messages for operations
 - [ ] better styling
 - [ ] ensure mobile compatibility
   - CSS grid/flexbox
   - Media Queries
-- [ ] Display success/error messages for operations
-- [ ] optimized sql queries
-- [ ] AJAX for product
-  - listing
-      - previous/next page
-      - page numbers
-  - creation
-  - updating
-  - deletion

@@ -30,7 +30,7 @@ function abort($statusCode = 404, $errorMessage='Page not found'){
     die();
 }
 
-function is_ajax()
+function isAjax()
 {
     return isset($_SERVER['HTTP_X_REQUESTED_WITH'])
         && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) === 'xmlhttprequest';

@@ -36,9 +36,7 @@ foreach ($data as $product) {
     $entries[] = $product;
 }
 
-$isAjax = isset($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) === 'xmlhttprequest';
-
-if ($isAjax) {
+if (isAjax()) {
     header('Content-Type: application/json');
     echo json_encode([
         'entries' => $entries,
