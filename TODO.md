@@ -21,6 +21,7 @@
     - bulk-delete
 - [ ] optimized sql queries
 - [ ] Display success/error messages for operations
+  - https://www.w3schools.com/howto/howto_js_snackbar.asp
 - [ ] better styling
 - [x] ensure mobile compatibility
   - CSS grid/flexbox
