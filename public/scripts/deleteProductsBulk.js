@@ -13,7 +13,8 @@ function getSelectedProducts() {
     return ids;
 }
 
-function deleteProductsBulk(){
+function deleteProductsBulk(event){
+    event.preventDefault();
     ids = getSelectedProducts();
 
     if(!confirm("Are you sure you want to delete "+ ids.length+" products?")){

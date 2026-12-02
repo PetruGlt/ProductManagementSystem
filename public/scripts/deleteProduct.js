@@ -3,7 +3,8 @@ productId = document.getElementById("productId");
 
 deleteButton.addEventListener("click", deleteProduct);
 
-function deleteProduct(){
+function deleteProduct(event){
+    event.preventDefault();
 
     if(!confirm("Are you sure you want to delete this product?")){
         return;

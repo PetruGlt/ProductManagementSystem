@@ -32,6 +32,7 @@ view('/partials/nav.php');
                 <!--        Get the total number of pages if a page has x items-->
             </select>
             <button onclick="nextPage()">Next</button>
+<!--            <label for="itemsPerPage" style="margin-left: 10px; font-size: small;">Items per page:</label>-->
             <select name="itemsPerPage" id="itemsPerPage">
                 <option value="5">5</option>
                 <option value="10">10</option>

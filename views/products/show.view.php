@@ -11,19 +11,32 @@ view('partials/nav.php');
 
 
 <!--TODO: Make this look nice-->
-<ul>
+<table id="displayProduct">
+    <?php $first = true; ?>
     <?php foreach ($product as $key => $value) : ?>
-        <li><?= $key . " : " . htmlspecialchars($value)?></li>
+        <tr>
+            <?php if($key == "id" || $key == "image_path"){ continue;}?>
+            <td><?= htmlspecialchars($key) ?></td>
+            <td>
+                <?php if($key == "stock_status"):?>
+                    <?= $value == 1 ? "In Stock" : "Out of Stock"?>
+                <?php else:?>
+                    <?= htmlspecialchars($value ?? '')?>
+                <?php endif;?>
+            </td>
+            <?php if($first): ?>
+                <td rowspan="<?= count($product) ?>" class="productImg">
+                <?php if(!empty($product["image_path"])): ?>
+                    <img src="/uploads/<?= $product['image_path']?>" width="90%" alt=" No photo for this product">
+                <?php endif; ?>
+                </td>
+                <?php $first = false; ?>
+            <?php endif; ?>
+        </tr>
     <?php endforeach ?>
-</ul>
-<?php if ($product["image_path"]){ ?>
-    <img src="<?= "/uploads/{$product['image_path']}"?>" width="30%" alt=" No photo for this product">
-<?php }?>
-<!--<form method="post" action="/product" onsubmit="return confirm('Are you sure you want to delete this product?')">-->
-<!--    <input type="hidden" name="_method" value="DELETE">-->
-<!--    <input type="hidden" name="id" value="--><?php //= $product['id'] ?><!--">-->
-<!--    <button type="submit">Delete</button>-->
-<!--</form>-->
+</table>
+
+<input type="hidden" id="productId" value="<?= $product['id'] ?>">
 
 </body>
 </html>

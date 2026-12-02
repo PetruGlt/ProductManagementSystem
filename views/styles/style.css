@@ -1,22 +1,25 @@
 body {
     background-color: #f4f3f3;
+    font-family: Calibri;
+    box-sizing: border-box;
 }
 
 table {
     border-collapse: collapse;
     width: 100%;
+    border-radius: 10px;
 }
 
-tr:hover:nth-child(even) {
+#mainTable tr:hover:nth-child(even) {
     background-color: rgb(97 97 97 / 0.6);
     color: white;
 }
 
-tr:hover:nth-child(odd) {
+#mainTable tr:hover:nth-child(odd) {
     background-color: rgb(97 97 97 / 0.6);
     color: white;
 }
-tr:hover:first-child{
+#mainTable tr:hover:first-child{
     background-color: rgb(236 236 236 / 0.4);
     color: black;
 }
@@ -27,8 +30,10 @@ tr {
 td {
     transition: color 0.25s;
     cursor: crosshair;
+    max-width: 120px;
+    overflow-wrap: break-word;
 }
-td:hover {
+#mainTable td:hover {
     color: rgb(11 11 11 / 0.76);
 
 }
@@ -72,11 +77,14 @@ nav a{
     align-items: center;
     gap: 15px;
     padding: 10px 0;
+    flex-wrap: wrap;
 }
 
 #searchBar {
     border: 2px rgb(108 109 112 / 0.2) solid;
-    width: 400px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 450px;
     height: 40px;
     border-radius: 15px;
     background-color: rgb(220 220 220 / 0.42);
@@ -146,7 +154,52 @@ nav #searchBar[hidden] {
     display: flex;
     flex-direction: column;
     align-items: center;
+    width: 100%;
 }
+
 #tableIndexControls {
-    margin-top: 20px;
+    margin-top: 5px;
+    margin-right: 3px;
+
+}
+
+#tableIndexControls button {
+    text-decoration: none;
+    border-radius: 10px;
+    color: rgb(74 73 73 / 0.91);
+    background-color: rgb(236 236 236 / 0.63);
+    border: 1px solid rgb(133 135 136 / 0.35);
+    width: 80px;
+    height: 20px;
+    font-weight: bolder;
+}
+
+#tableIndexControls select {
+    text-decoration: none;
+    border-radius: 10px;
+    color: rgb(74 73 73 / 0.91);
+    background-color: rgb(236 236 236 / 0.63);
+    border: 1px solid rgb(133 135 136 / 0.35);
+    width: 30px;
+    height: 20px;
+    font-weight: bold;
+    align-items: center;
+}
+
+#displayProduct {
+    align-items: center;
+}
+
+@media (max-width: 650px){
+    /*Description and availability date*/
+    th:nth-child(3), th:nth-child(7),
+    td:nth-child(3), td:nth-child(7){
+        display: none;
+    }
+
+    th, td {
+        padding: 2px;
+        font-size: 12px;
+    }
+
 }

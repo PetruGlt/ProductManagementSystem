@@ -8,7 +8,7 @@
   - must have in their name the searched word
 - [x] server-side pagination 
   - a number of items per page
-- [ ] AJAX for product
+- [x] AJAX for product
   - listing
     - previous/next page
     - page numbers
@@ -16,12 +16,12 @@
   - updating
   - deletion
 - [ ] confirmation modal on delete
+  - https://www.w3schools.com/howto/howto_css_modals.asp
 - [ ] bulk-operations when selecting multiple checkboxes
     - bulk-delete
-    - bulk-edit
 - [ ] optimized sql queries
 - [ ] Display success/error messages for operations
 - [ ] better styling
-- [ ] ensure mobile compatibility
+- [x] ensure mobile compatibility
   - CSS grid/flexbox
   - Media Queries

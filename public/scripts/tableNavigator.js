@@ -44,7 +44,7 @@ function limitSelection(itemsPerPage, totalItems){
 }
 
 function updateCurrentPageDisplay(){
-    displayPage.innerText='Page '+  currentPage + '/' + totalPages;
+    displayPage.innerText=currentPage + '/' + totalPages;
 }
 
 function prevPage(){
