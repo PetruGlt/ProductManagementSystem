@@ -4,8 +4,8 @@
 <?php
 view('/partials/head.php');
 view('/partials/nav.php');
-view('/partials/deleteModal.php');
-
+view('/partials/modals/deleteModal.php');
+view('/partials/modals/updateModal.php');
 ?>
 <?php
 if(!empty($errors)){
@@ -28,7 +28,7 @@ if(!empty($errors)){
     <label for="image_path">Current file: <?= $product['image_path'] ?>
     </label>
 
-    <img src="<?= "/uploads/{$product['image_path']}" ?>" width="10%">
+    <img src="<?= "/uploads/{$product['image_path']}" ?>" width="40%" style="margin-bottom: 5px">
     <input type="file" id="image_path" name="image_path">
 
 
@@ -39,7 +39,7 @@ if(!empty($errors)){
         <label for="stock_status">In stock</label>
         <input type="checkbox" id="stock_status" name="stock_status" value="<?= $product['stock_status'] ?>">
     </div>
-    <button type="button" onclick="updateProduct()">Save</button>
+    <button type="button" onclick="openUpdateModal()">Save</button>
 </form>
 
 </body>
@@ -62,7 +62,33 @@ if(!empty($errors)){
 
     editButton.hidden = true;
 
+    updateModal=document.getElementById('updateModal');
+    closeModal=document.getElementById('closeUpdateModal');
+    cancelUpdate=document.getElementById('cancelUpdate');
+    confirmUpdate=document.getElementById('confirmUpdate');
+
+    function openUpdateModal() {
+        updateModal.style.display = 'block';
+    }
+
+    function hideUpdateModal() {
+        updateModal.style.display = 'none';
+    }
+
+    closeModal.addEventListener('click', hideUpdateModal);
+    cancelUpdate.addEventListener('click', hideUpdateModal);
+
+    window.addEventListener("click", function(event) {
+        if (event.target === updateModal) {
+            hideUpdateModal();
+        }
+    });
+
+    confirmUpdate.addEventListener('click', updateProduct);
+
     function updateProduct() {
+        hideUpdateModal();
+
         const form = document.getElementById('editProductForm');
         const formData = new FormData(form);
         formData.append('submit', 'Add');

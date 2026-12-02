@@ -7,7 +7,7 @@
 <?php
 view('partials/head.php');
 view('partials/nav.php');
-view('/partials/deleteModal.php');
+view('/partials/modals/deleteModal.php');
 ?>
 
 

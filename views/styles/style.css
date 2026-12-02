@@ -241,6 +241,11 @@ nav #searchBar[hidden] {
     color: white;
 }
 
+.modal-buttons .confirm {
+    background-color: #34d541;
+    color: white;
+}
+
 @media (max-width: 650px){
     /*Description and availability date*/
     th:nth-child(3), th:nth-child(7),
