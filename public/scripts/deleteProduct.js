@@ -1,14 +1,35 @@
 deleteButton = document.getElementById("delete");
 productId = document.getElementById("productId");
 
-deleteButton.addEventListener("click", deleteProduct);
+
+modal = document.getElementById("deleteModal");
+modalContent= document.querySelectorAll(".modal-content p");
+closeModal = document.getElementById("closeModal");
+cancelDelete=document.getElementById("cancelDelete");
+confirmDelete = document.getElementById("confirmDelete");
+
+confirmDelete.addEventListener("click", deleteProduct);
+
+deleteButton.addEventListener("click", function (event) {
+    event.preventDefault();
+    modal.style.display = "block";
+});
+
+closeModal.addEventListener("click", hideModal);
+cancelDelete.addEventListener("click", hideModal);
+
+window.addEventListener("click", function(event) {
+    if (event.target === modal) {
+        hideModal();
+    }
+});
+function hideModal(){
+    modal.style.display = "none";
+}
+
 
 function deleteProduct(event){
     event.preventDefault();
-
-    if(!confirm("Are you sure you want to delete this product?")){
-        return;
-    }
 
     const req = new XMLHttpRequest();
 
@@ -16,6 +37,7 @@ function deleteProduct(event){
     req.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
     req.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
     req.onload = function () {
+        hideModal();
         if (this.status == 200){
             window.location= '/';
         }else{
