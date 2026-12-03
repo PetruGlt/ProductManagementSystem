@@ -21,7 +21,7 @@
     - bulk-delete
 - [ ] optimized sql queries
   - delete multiple products in one query on bulk-delete (now we send separated queries for each product)
-- [x] Display success/error messages for operations
+- [ ] Display success/error messages for operations
   - https://www.w3schools.com/howto/howto_js_snackbar.asp
 - [x] better styling
 - [x] ensure mobile compatibility
