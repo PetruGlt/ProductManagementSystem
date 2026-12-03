@@ -45,6 +45,10 @@ view('/partials/modals/deleteModal.php');
     </div>
 </body>
 </html>
+<script>
+    editButton = document.getElementById("editButton");
+    editButton.hidden = true;
+</script>
 
 <script src="/scripts/tableNavigator.js" defer></script>
 <script src="/scripts/renderProductTable.js" defer></script>

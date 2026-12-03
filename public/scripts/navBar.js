@@ -33,7 +33,10 @@ searchButton.addEventListener('click', () => {
 
 // options (delete, edit) buttons appear on selecting at least one product
 const checkboxes = document.querySelectorAll('.checkboxes');
-const options = document.querySelectorAll('.options');
+editOption=document.getElementById("edit");
+deleteOption=document.getElementById("delete");
+
+editOption.hidden = true;
 
 function updateOptions() {
     const currentCheckboxes = document.querySelectorAll('.checkboxes');
@@ -46,9 +49,8 @@ function updateOptions() {
         }
     }
 
-    options.forEach(option => {
-        option.hidden = !hasChecked;
-    });
+    deleteOption.hidden = !hasChecked;
+
     separators[1].hidden = !hasChecked;
 }
 

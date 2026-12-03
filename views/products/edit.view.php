@@ -22,13 +22,13 @@ if(!empty($errors)){
     <input type="hidden" name="_method" value="PUT">
     <input type="hidden" name="id" value="<?= $product['id'] ?>" id="productId">
     <input type="text" placeholder="Name" required id="name" name="name" value="<?= $product['name'] ?>">
-    <input type="text" placeholder="Description" id="description" name="description" value="<?= htmlspecialchars($product['description']) ?>">
+    <textarea placeholder="Description" id="description" name="description" rows="5" maxlength="1000>"><?= htmlspecialchars($product['description']) ?>"</textarea>
     <input type="number" placeholder="Price" required id="price" name="price" value="<?= $product['price'] ?>">
 
     <label for="image_path">Current file: <?= $product['image_path'] ?>
     </label>
 
-    <img src="<?= "/uploads/{$product['image_path']}" ?>" width="40%" style="margin-bottom: 5px">
+    <img src="<?= "/uploads/{$product['image_path']}" ?>" class="editImage">
     <input type="file" id="image_path" name="image_path">
 
 

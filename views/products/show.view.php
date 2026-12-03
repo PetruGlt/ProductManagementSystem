@@ -12,30 +12,32 @@ view('/partials/modals/deleteModal.php');
 
 
 <!--TODO: Make this look nice-->
-<table id="displayProduct">
-    <?php $first = true; ?>
-    <?php foreach ($product as $key => $value) : ?>
-        <tr>
-            <?php if($key == "id" || $key == "image_path"){ continue;}?>
-            <td><?= htmlspecialchars($key) ?></td>
-            <td>
-                <?php if($key == "stock_status"):?>
-                    <?= $value == 1 ? "In Stock" : "Out of Stock"?>
-                <?php else:?>
-                    <?= htmlspecialchars($value ?? '')?>
-                <?php endif;?>
-            </td>
-            <?php if($first): ?>
-                <td rowspan="<?= count($product) ?>" class="productImg">
-                <?php if(!empty($product["image_path"])): ?>
-                    <img src="/uploads/<?= $product['image_path']?>" width="90%" alt=" No photo for this product">
-                <?php endif; ?>
+<div class="productDetails">
+    <div class="productImage">
+        <?php if (!empty($product['image_path'])) : ?>
+            <img src="/uploads/<?= htmlspecialchars($product['image_path']) ?>"
+                 alt="<?= htmlspecialchars($product['name']) ?>">
+        <?php else : ?>
+            <p>No photo for this product</p>
+        <?php endif; ?>
+    </div>
+
+    <table id="displayProduct">
+        <?php foreach ($product as $key => $value) : ?>
+            <?php if ($key == "id" || $key == "image_path") { continue; } ?>
+            <tr>
+                <td><?= htmlspecialchars($key) ?></td>
+                <td>
+                    <?php if ($key == "stock_status") : ?>
+                        <?= $value == 1 ? "In Stock" : "Out of Stock" ?>
+                    <?php else : ?>
+                        <?= htmlspecialchars($value ?? '') ?>
+                    <?php endif; ?>
                 </td>
-                <?php $first = false; ?>
-            <?php endif; ?>
-        </tr>
-    <?php endforeach ?>
-</table>
+            </tr>
+        <?php endforeach ?>
+    </table>
+</div>
 
 <input type="hidden" id="productId" value="<?= $product['id'] ?>">
 
