@@ -57,11 +57,6 @@ if (! empty($errors)){
     return;
 }
 
-$file_path= $db->query("select image_path from products where id = :id", [
-    ':id' => $_POST['id']
-])->fetch() ?? '';
-
-
 $db->query("UPDATE products set 
                     name = :name, 
                     description = :description,
@@ -73,11 +68,13 @@ $db->query("UPDATE products set
                         ':name' => $_POST['name'],
                         ':description' => $_POST['description'],
                         ':price' => $_POST['price'],
-                        ':image_path' => $img_name ?? $file_path['image_path'],
+                        ':image_path' => $img_name ?? $product['image_path'],
                         ':availability_date' => $_POST['availability_date'],
                         ':stock_status' => isset($_POST['stock_status']) ? 1 : 0,
                         ':id' => $_POST['id']
                     ]);
+$_SESSION['success'] = 'Product updated successfully';
+
 if(isAjax()){
     json_response(['success' => true]);
 }

@@ -7,6 +7,7 @@
 view('/partials/head.php');
 view('/partials/nav.php');
 view('/partials/modals/deleteModal.php');
+view('/partials/snackbar.php');
 ?>
 
     <div id="mainTable">
@@ -45,10 +46,7 @@ view('/partials/modals/deleteModal.php');
     </div>
 </body>
 </html>
-<script>
-    editButton = document.getElementById("editButton");
-    editButton.hidden = true;
-</script>
+
 
 <script src="/scripts/tableNavigator.js" defer></script>
 <script src="/scripts/renderProductTable.js" defer></script>

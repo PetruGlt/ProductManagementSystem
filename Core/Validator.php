@@ -6,7 +6,7 @@ class Validator
 {
     public static function name($str, $min=3, $max=100){
         $name = trim($str);
-        return $name ?? '';
+        return strlen($name) >= $min && strlen($name)<=$max;
     }
 
     public static function description($str, $min=20, $max=1000){
@@ -23,13 +23,15 @@ class Validator
         $date = trim($date);
         $date = explode('-', $date);
 
+        if (!count($date) !== 3) return false;
+
         $year = (int)$date[0];
         $month = (int)$date[1];
         $day = (int)$date[2];
 //        echo checkdate($month, $day, $year);
 //        echo $year;
 //        echo self::value($year,2026, 2030) ?  'ok' : 'not ok';
-        return checkdate($month, $day, $year) && self::value($year,2026, 2030);
+        return checkdate($month, $day, $year) && self::value($year,2020, 2030);
     }
 
     // $unique=false -> The same photo can be used by multiple products (default)

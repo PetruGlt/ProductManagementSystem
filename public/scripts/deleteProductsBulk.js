@@ -50,9 +50,20 @@ function deleteProductsBulk(){
         hideModal();
         if (this.status == 200){
             loadProducts(page,limit);
+            showSnackbar(ids.length + (ids.length == 1 ? " product deleted successfully" : " products deleted successfully"));
         }else{
             alert("Could not delete selected products");
         }
     };
     req.send('_method=DELETE&ids=' + ids.join(','));
+}
+
+function showSnackbar(message){
+    const snackbar = document.getElementById("snackbar");
+    snackbar.textContent = message;
+    snackbar.classList.add('show');
+
+    setTimeout(function() {
+        snackbar.className = snackbar.className.replace('show', '');
+    }, 3000);
 }

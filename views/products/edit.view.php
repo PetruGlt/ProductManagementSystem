@@ -21,11 +21,11 @@ if(!empty($errors)){
     <p id="errors" style="color: red"></p>
     <input type="hidden" name="_method" value="PUT">
     <input type="hidden" name="id" value="<?= $product['id'] ?>" id="productId">
-    <input type="text" placeholder="Name" required id="name" name="name" value="<?= $product['name'] ?>">
-    <textarea placeholder="Description" id="description" name="description" rows="5" maxlength="1000>"><?= htmlspecialchars($product['description']) ?>"</textarea>
+    <input type="text" placeholder="Name" required id="name" name="name" value="<?= htmlspecialchars($product['name']) ?>">
+    <textarea placeholder="Description" id="description" name="description" rows="5" maxlength="1000"><?= htmlspecialchars($product['description']) ?></textarea>
     <input type="number" placeholder="Price" required id="price" name="price" value="<?= $product['price'] ?>">
 
-    <label for="image_path">Current file: <?= $product['image_path'] ?>
+    <label for="image_path">Current file: <?= htmlspecialchars($product['image_path']) ?>
     </label>
 
     <img src="<?= "/uploads/{$product['image_path']}" ?>" class="editImage">
@@ -37,7 +37,7 @@ if(!empty($errors)){
         <input type="date" id="availability_date" value="<?= $product['availability_date']?>" name="availability_date">
 
         <label for="stock_status">In stock</label>
-        <input type="checkbox" id="stock_status" name="stock_status" value="<?= $product['stock_status'] ?>">
+        <input type="checkbox" id="stock_status" name="stock_status" value="1" <?= $product['stock_status']? 'checked' : '' ?>>
     </div>
     <button type="button" onclick="openUpdateModal()">Save</button>
 </form>

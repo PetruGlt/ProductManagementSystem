@@ -62,6 +62,8 @@ $db->query("INSERT INTO products(
         'stock_status' => isset($_POST['stock_status']) ? 1 : 0
     ]);
 
+$_SESSION['success'] = 'Product created successfully';
+
 if(isAjax()){
     json_response(['success' => true]);
 }

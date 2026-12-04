@@ -7,11 +7,14 @@ use Core\Database;
 $container = new Container();
 
 $container->bind('Core\Database', function (){
-    $config = require base_url("config.php");
+    static $db = null;
 
-    return new Database($config);
+    if($db === null){
+        $config = require base_url("config.php");
+        $db = new Database($config);
+    }
+
+    return $db;
 });
 
 App::setContainer($container);
-
-App::container()->resolve('Core\Database');

@@ -8,10 +8,9 @@
 view('partials/head.php');
 view('partials/nav.php');
 view('/partials/modals/deleteModal.php');
+view('/partials/snackbar.php');
 ?>
 
-
-<!--TODO: Make this look nice-->
 <div class="productDetails">
     <div class="productImage">
         <?php if (!empty($product['image_path'])) : ?>

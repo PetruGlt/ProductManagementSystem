@@ -19,9 +19,9 @@
   - https://www.w3schools.com/howto/howto_css_modals.asp
 - [x] bulk-operations when selecting multiple checkboxes
     - bulk-delete
-- [ ] optimized sql queries
+- [x] optimized sql queries
   - delete multiple products in one query on bulk-delete (now we send separated queries for each product)
-- [ ] Display success/error messages for operations
+- [x] Display success/error messages for operations
   - https://www.w3schools.com/howto/howto_js_snackbar.asp
 - [x] better styling
 - [x] ensure mobile compatibility

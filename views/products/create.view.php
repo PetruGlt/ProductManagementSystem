@@ -15,7 +15,7 @@ view('/partials/nav.php');
 <form method="post" action="/product" enctype="multipart/form-data" id="createProductForm">
     <p id="errors" style="color: red"></p>
     <input type="text" placeholder="Name" id="name" name="name" required>
-    <input type="text" placeholder="Description" id="description" name="description">
+    <textarea placeholder="Description" id="description" name="description" rows="5" maxlength="1000"></textarea>
     <input type="number" placeholder="Price" id="price" name="price" required step="0.01">
     <input type="file" id="image_path" name="image_path">
 
