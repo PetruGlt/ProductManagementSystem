@@ -2,6 +2,7 @@
 Web application for managing products built with plain PHP, MySQL and JavaScript.
 
 ## Demo video
+[Youtube video](https://youtu.be/1aco15hMZ9M)
 
 ## Features
 - **CRUD for products**: name, description, price, image, availability date and stock status
