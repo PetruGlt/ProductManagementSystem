@@ -46,3 +46,26 @@ Web application for managing products built with plain PHP, MySQL and JavaScript
    ```bash
    php -S localhost:8000 -t public/
    ```
+
+## Project structure
+
+- Core/
+   - Router.php: Maps (URL, HTTP method) to controller
+   - Database.php: PDO wrapper (prepared statements)
+   - Container.php: Service container
+   - App.php: Gives access to the container
+   - Validator.php: User input validation
+- controllers/products/: One file per action
+- views/
+   - partials/: Reusable pieces such as head, nav, modals
+   - products/: Pages
+   - styles/: CSS
+- public/
+   - index.php: Front controller
+   - scripts/: JS
+   - uploads/: Images for products
+- routes.php: All routes
+- bootstrap.php: register the db in the container
+- config.php: db credentials 
+
+
