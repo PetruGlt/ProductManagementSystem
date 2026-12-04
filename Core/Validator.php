@@ -4,12 +4,12 @@ namespace Core;
 
 class Validator
 {
-    public static function name($str, $min=3, $max=100){
+    public static function name($str, $min=3, $max=200){
         $name = trim($str);
         return strlen($name) >= $min && strlen($name)<=$max;
     }
 
-    public static function description($str, $min=20, $max=1000){
+    public static function description($str, $min=20, $max=3000){
         $desc = trim($str);
 
         return (strlen($desc) >= $min && strlen($desc)<=$max ) ?? false;
@@ -23,7 +23,7 @@ class Validator
         $date = trim($date);
         $date = explode('-', $date);
 
-        if (!count($date) !== 3) return false;
+        if (count($date) != 3) return false;
 
         $year = (int)$date[0];
         $month = (int)$date[1];
